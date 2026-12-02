@@ -1,4 +1,4 @@
-/*Tokens */
+/*Tokens*/
 :root {
     --paper: #eef0f8;
     --surface: #ffffff;
@@ -127,7 +127,7 @@ a {
     transform: translateY(-2px);
 }
 
-/* Header */
+/*Header*/
 .site-header {
     max-width: var(--max);
     margin: 0 auto;
@@ -173,7 +173,7 @@ a {
     gap: 0.6rem;
 }
 
-/* ---------- Hero*/
+/*Hero*/
 .hero {
     max-width: var(--max);
     margin: 0 auto;
@@ -209,7 +209,7 @@ a {
     color: var(--ink-soft);
 }
 
-/* Library preview */
+/*Library preview*/
 .logbook {
     background: var(--surface);
     border: 2px solid var(--ink);
@@ -347,7 +347,7 @@ a {
     color: var(--ink);
 }
 
-/* ---------- Platforms ---------- */
+/*Platforms*/
 .platforms {
     max-width: var(--max);
     margin: 0 auto;
@@ -373,7 +373,7 @@ a {
     font-size: 1.15rem;
 }
 
-/* ---------- Sections ---------- */
+/*Sections*/
 .section {
     max-width: var(--max);
     margin: 0 auto;
@@ -386,7 +386,7 @@ a {
     max-width: 22ch;
 }
 
-/* Features */
+/*Features*/
 .feature-grid {
     margin-top: 2.5rem;
     display: grid;
@@ -449,7 +449,7 @@ a {
     font-weight: 500;
 }
 
-/* Stats */
+/*Stats*/
 .stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -561,7 +561,7 @@ a {
     color: var(--ink-soft);
 }
 
-/* Steps */
+/*Steps*/
 .steps {
     margin-top: 2.5rem;
     display: grid;
@@ -607,7 +607,7 @@ a {
     max-width: 22rem;
 }
 
-/* ---------- Call to action ---------- */
+/*Call to action*/
 .cta {
     max-width: var(--max);
     margin: 1rem auto 5rem;
@@ -629,7 +629,7 @@ a {
     color: #c9c8ee;
 }
 
-/* ---------- Footer ---------- */
+/*Footer*/
 .site-footer {
     max-width: var(--max);
     margin: 0 auto;
@@ -656,7 +656,7 @@ a {
     margin-left: auto;
 }
 
-/* ---------- Responsive ---------- */
+/*Responsive*/
 @media (max-width: 920px) {
     .nav {
         display: none;

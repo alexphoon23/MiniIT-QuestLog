@@ -1,6 +1,6 @@
 import os
 import requests
-from db import get_config
+from database import get_config
 
 RAWG_BASE_URL = "https://api.rawg.io/api/games"
 

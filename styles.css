@@ -723,19 +723,20 @@ a {
 
 /* Login Page */
 
-/* hold on to this first fix it later */
-
-/* .box{ 
+.centre{ 
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-} */
+} 
 
 .wrapper {
+    border: 2px solid black;
     width: 420px;
     background-color: gray;
     color: #fff;
+    border-radius: 8px;
+    transform: translate(0px, -60px);
 }
 
 .wrapper h1 {
@@ -757,8 +758,24 @@ a {
     outline: none;
     border: 5px solid white;
     border-radius: 20px;
+    font-family: var(--font-display);
 }
 
 .input-box input::placeholder {
     color: #fff;
 }
+
+.login-btn{
+    background-color: rgb(37, 128, 132);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 16px;
+    border: 2px solid transparent;
+    transition: background-color .15s, color .15s, border-color .15s, transform .15s;
+
+}
+

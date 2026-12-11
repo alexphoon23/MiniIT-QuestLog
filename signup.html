@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuestLog - One library for every game you own</title>
+  <meta name="description" content="Track your games across Steam, Epic, PlayStation, Xbox and Switch. See your backlog, ratings, playtime and stats in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html" aria-label="QuestLog home">
+            <span class="logo-mark" aria-hidden="true"></span>QuestLog
+        </a>
+        <div class="header-actions">
+            <a class="btn btn-ghost" href="login.html">Log in</a>
+        </div>
+    </header>
+
+    <div class="centre">
+        <div class="wrapper">
+            <form action="database1.db" method="post">
+                <h1>Sign Up</h1>
+
+                <div class="input-box">
+                    <input type="text" placeholder="Username" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" placeholder="Password" id="password" name="password" required>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" placeholder="Confirm Password" id="confirmPassword" name="password">
+                </div>
+                <button type="submit" class="btn btn-accent">Register</button>
+
+                <div class="register-link">
+                    <p>Already Logged In?<a href="login.html">Log In</a></p>
+                </div>
+            </form>
+            <script>
+                const password= document.getElementById("password")
+                const confirmPassword=document.getElementById("confirmPassword")
+
+                function passwordValidation(){
+                    if (password.value !== confirmPassword){
+                        confirmPassword.setCustomValidity("Password do not match")
+                } else {
+                    confirmPassword.setCustomValidity("");
+                }
+            }
+            </script>
+        </div>
+    </div>
+</body>

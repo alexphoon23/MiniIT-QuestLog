@@ -733,9 +733,6 @@ a {
 .wrapper {
     width: 420px;
     background-color: gray;
-    /* border: 2px solid rgba(255, 255, 255, 0.2); */
-    /* backdrop-filter: blur(20px); */
-    /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); */
     color: #fff;
     border-radius: 8px;
     padding: 30px 40px;
@@ -821,4 +818,13 @@ a {
 
 .register-link p a:hover{
     text-decoration: underline;
+}
+
+/* Sign In */
+.sign-in{
+    width: 420px;
+    background-color: gray;
+    color: #fff;
+    border-radius: 8px;
+    padding: 30px 40px;
 }

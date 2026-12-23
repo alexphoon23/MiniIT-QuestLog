@@ -1,13 +1,24 @@
 import os
+<<<<<<< Updated upstream
 import requests
 from database import get_config
+=======
+from importlib import import_module
+
+import requests
+>>>>>>> Stashed changes
 
 RAWG_GAMES_URL = "https://api.rawg.io/api/games"
 
 
 def get_rawg_api_key() -> str:
     """Return the RAWG API key from system_config, falling back to RAWG_API_KEY."""
+<<<<<<< Updated upstream
     db_key = get_config("rawg_api_key")
+=======
+    db_module = import_module("database1.db")
+    db_key = db_module.get_config("rawg_api_key")
+>>>>>>> Stashed changes
     if db_key and db_key.strip():
         return db_key.strip()
     return os.environ.get("RAWG_API_KEY", "").strip()

@@ -114,30 +114,4 @@ def remove_game(rawg_id):
 
     if cur.rowcount == 0:
         return jsonify(error="Game not found in your library"), 404
-<<<<<<< Updated upstream
     return jsonify(ok=True)
-=======
-    return jsonify(ok=True)
-
-VALID_STATUSES = ["Playing", "Completed", "Plan to Play", "Dropped"]
-
-@library.route("/library/status/<int:rawg_id>", methods=["PUT"])
-def update_status(rawg_id):
-    """Change a game's tracking status. Body: {"status": "Playing"}"""
-    data = request.get_json(silent=True) or {}
-    status = data.get("status")
-
-    if status not in VALID_STATUSES:
-        return jsonify(error=f"status must be one of {VALID_STATUSES}"), 400
-
-    conn = get_connection()
-    cur = conn.execute(
-        "UPDATE user_games SET status = ? WHERE user_id = ? AND rawg_id = ?",
-        (status, current_user_id(), rawg_id),
-    )
-    conn.commit()
-
-    if cur.rowcount ==0:
-        return jsonify(error="Game not found in your library"), 404
-    return jsonify(ok=True, status=status)
->>>>>>> Stashed changes

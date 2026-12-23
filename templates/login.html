@@ -13,7 +13,7 @@
 
 <body>
     <header class="site-header">
-        <a class="logo" href="index.html" aria-label="QuestLog home">
+        <a class="logo" href="{{ url_for('home') }}" aria-label="QuestLog home">
             <span class="logo-mark" aria-hidden="true"></span>QuestLog
         </a>
     </header>
@@ -49,7 +49,7 @@
             <button type="submit" class="btn btn-accent">Login</button>
 
                 <div class="register-link">
-                    <p>Don't have an account?<a href="signup.html">Register</a></p>
+                    <p>Don't have an account?<a href="{{ url_for('signup') }}">Register</a></p>
                 </div>
             
         </form>

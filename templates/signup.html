@@ -13,11 +13,11 @@
 
 <body>
     <header class="site-header">
-        <a class="logo" href="index.html" aria-label="QuestLog home">
+        <a class="logo" href="{{ url_for('home') }}" aria-label="QuestLog home">
             <span class="logo-mark" aria-hidden="true"></span>QuestLog
         </a>
         <div class="header-actions">
-            <a class="btn btn-ghost" href="login.html">Log in</a>
+            <a class="btn btn-ghost" href="{{ url_for('login') }}">Log in</a>
         </div>
     </header>
 

@@ -9,6 +9,10 @@ CACHE: dict[tuple, tuple[float, object]] = {}
 CACHE_TTL_SECONDS = 300 
 
 
+class RawgApiError(RuntimeError):
+    """Raised for actionable RAWG API responses (auth, rate limits, bad payloads)."""
+
+
 def get_rawg_api_key() -> str:
     """Return the RAWG API key from system_config, falling back to RAWG_API_KEY."""
     db_key = get_config("rawg_api_key")
@@ -17,11 +21,32 @@ def get_rawg_api_key() -> str:
     return os.environ.get("RAWG_API_KEY", "").strip()
 
 
-def _format_genres(game_data: dict) -> str:
+def _cache_get(cache_key: tuple):
+    entry = CACHE.get(cache_key)
+    if not entry:
+        return None
+    expires_at, value = entry
+    if time.monotonic() > expires_at:
+        CACHE.pop(cache_key, None)
+        return None
+    return value
+
+
+def _cache_set(cache_key: tuple, value) -> None:
+    CACHE[cache_key] = (time.monotonic() + CACHE_TTL_SECONDS, value)
+
+
+def clear_rawg_cache() -> None:
+    """Call after updating or clearing the RAWG API key."""
+    CACHE.clear()
+
+
+def _format_genres(game_data):
     """Convert RAWG's genres list into a comma-separated string."""
     genres = game_data.get("genres") or []
-    names = [g.get("name", "").strip() for g in genres if g.get("name")]
-    return ", ".join(names)
+    return ", ".join(
+        g.get("name", "").strip() for g in genres if isinstance(g, dict) and g.get("name")
+    )
 
 
 def _normalize_game(game_data: dict) -> dict:

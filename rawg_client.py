@@ -1,10 +1,12 @@
 import os
+import time 
 import requests
-import time
 from database import get_config
 
 RAWG_GAMES_URL = "https://api.rawg.io/api/games"
-
+session = requests.Session()
+CACHE: dict[tuple, tuple[float, object]] = {}
+CACHE_TTL_SECONDS = 300 
 
 
 def get_rawg_api_key() -> str:

@@ -1,8 +1,10 @@
 import os
 import requests
+import time
 from database import get_config
 
 RAWG_GAMES_URL = "https://api.rawg.io/api/games"
+
 
 
 def get_rawg_api_key() -> str:

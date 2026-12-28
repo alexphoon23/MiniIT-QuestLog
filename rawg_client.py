@@ -50,7 +50,7 @@ def search_rawg_games(query: str = "", genre: str = "", page_size: int = 12) -> 
 
     clean_query = query.strip()
     clean_genre = genre.strip().lower()
-    
+
     if clean_query:
         params["search"] = clean_query
     if clean_genre:

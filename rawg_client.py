@@ -50,17 +50,6 @@ def _format_genres(game_data):
 
 
 def _normalize_game(game_data: dict) -> dict:
-    """Map a RAWG game object to the fields used by QuestLog."""
-    return {
-        "rawg_id": game_data.get("id"),
-        "title": game_data.get("name") or "Unknown Title",
-        "genre": _format_genres(game_data),
-        "release_date": game_data.get("released") or "",
-        "cover_url": game_data.get("background_image") or "",
-    }
-
-
-def _normalize_game(game_data: dict) -> dict:
     return {
         "rawg_id": game_data.get("id"),
         "title": (game_data.get("name") or "Unknown Title").strip(),

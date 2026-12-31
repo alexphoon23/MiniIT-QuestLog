@@ -41,7 +41,7 @@ def clear_rawg_cache() -> None:
     CACHE.clear()
 
 
-def _format_genres(game_data):
+def _format_genres(game_data: dict) -> str:
     """Convert RAWG's genres list into a comma-separated string."""
     genres = game_data.get("genres") or []
     return ", ".join(
@@ -67,9 +67,10 @@ def _request_rawg(url: str, params: dict) -> dict:
         raise ValueError(
             "RAWG API key is not configured. Set RAWG_API_KEY or save rawg_api_key in system_config."
         )
-request_params = {**params, "key": api_key}
+
+    request_params = {**params, "key": api_key}
     try:
-        response = SESSION.get(url, params=request_params, timeout=10)
+        response = session.get(url, params=request_params, timeout=10)
     except requests.Timeout as exc:
         raise RawgApiError("RAWG API request timed out.") from exc
 
@@ -86,29 +87,30 @@ request_params = {**params, "key": api_key}
 
     if not isinstance(data, dict):
         raise RawgApiError("Unexpected response format from RAWG API.")
+    return data 
     
-    def search_rawg_games(query: str = "", genre: str = "", page_size: int = 12) -> list[dict]:
+    
+def search_rawg_games(query: str = "", genre: str = "", page_size: int = 12) -> list[dict]:
      """Search RAWG API and return normalized game dictionaries."""
-    
-    clean_query = query.strip()
-    clean_genre = genre.strip().lower()
-    size = max(1, min(40, int(page_size)))
+     clean_query = query.strip()
+     clean_genre = genre.strip().lower()
+     size = max(1, min(40, int(page_size)))
 
-    cache_key = ("search", clean_query.lower(), clean_genre, size)
-    cached = _cache_get(cache_key)
-    if cached is not None:
+     cache_key = ("search", clean_query.lower(), clean_genre, size)
+     cached = _cache_get(cache_key)
+     if cached is not None:
         return cached
 
-    params = {"page_size": size}
-    if clean_query:
+     params = {"page_size": size}
+     if clean_query:
         params["search"] = clean_query
-    if clean_genre:
+     if clean_genre:
         params["genres"] = clean_genre
-    payload = _request_rawg(RAWG_GAMES_URL, params)
-    results = payload.get("results") or []
-    normalized = [_normalize_game(item) for item in results if isinstance(item, dict)]
-    _cache_set(cache_key, normalized)
-    return normalized
+     payload = _request_rawg(RAWG_GAMES_URL, params)
+     results = payload.get("results") or []
+     normalized = [_normalize_game(item) for item in results if isinstance(item, dict)]
+     _cache_set(cache_key, normalized)
+     return normalized
 
 
 def test_rawg_connection() -> tuple[bool, str]:
@@ -120,4 +122,4 @@ def test_rawg_connection() -> tuple[bool, str]:
         return False, str(exc)
 
 
-+search_games = search_rawg_games
+search_games = search_rawg_games

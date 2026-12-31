@@ -60,47 +60,75 @@ def _normalize_game(game_data: dict) -> dict:
     }
 
 
-def search_rawg_games(query: str = "", genre: str = "", page_size: int = 12) -> list[dict]:
-    """Search RAWG games by title query and/or genre slug."""
+def _normalize_game(game_data: dict) -> dict:
+    return {
+        "rawg_id": game_data.get("id"),
+        "title": (game_data.get("name") or "Unknown Title").strip(),
+        "genre": _format_genres(game_data),
+        "release_date": game_data.get("released") or "",
+        "cover_url": game_data.get("background_image") or "",
+        "rating": game_data.get("rating"),
+        "metacritic": game_data.get("metacritic"),
+    }
+
+
+def _request_rawg(url: str, params: dict) -> dict:
     api_key = get_rawg_api_key()
     if not api_key:
         raise ValueError(
             "RAWG API key is not configured. Set RAWG_API_KEY or save rawg_api_key in system_config."
         )
+request_params = {**params, "key": api_key}
+    try:
+        response = SESSION.get(url, params=request_params, timeout=10)
+    except requests.Timeout as exc:
+        raise RawgApiError("RAWG API request timed out.") from exc
 
-    params = {
-        "key": api_key,
-        "page_size": max(1, min(40, int(page_size))),
-    }
+    if response.status_code in (401, 403):
+        raise RawgApiError("RAWG API key was rejected. Check or rotate it in /admin/api-key.")
+    if response.status_code == 429:
+        raise RawgApiError("RAWG API rate limit reached. Please wait and try again.")
+    response.raise_for_status()
 
+    try:
+        data = response.json()
+    except ValueError as exc:
+        raise RawgApiError("Received invalid JSON from RAWG API.") from exc
+
+    if not isinstance(data, dict):
+        raise RawgApiError("Unexpected response format from RAWG API.")
+    
+    def search_rawg_games(query: str = "", genre: str = "", page_size: int = 12) -> list[dict]:
+     """Search RAWG API and return normalized game dictionaries."""
+    
     clean_query = query.strip()
     clean_genre = genre.strip().lower()
-    
+    size = max(1, min(40, int(page_size)))
+
+    cache_key = ("search", clean_query.lower(), clean_genre, size)
+    cached = _cache_get(cache_key)
+    if cached is not None:
+        return cached
+
+    params = {"page_size": size}
     if clean_query:
         params["search"] = clean_query
     if clean_genre:
         params["genres"] = clean_genre
-
-    response = requests.get(RAWG_GAMES_URL, params=params, timeout=10)
-    response.raise_for_status()
-
-    payload = response.json()
+    payload = _request_rawg(RAWG_GAMES_URL, params)
     results = payload.get("results") or []
-    return [_normalize_game(item) for item in results]
+    normalized = [_normalize_game(item) for item in results if isinstance(item, dict)]
+    _cache_set(cache_key, normalized)
+    return normalized
 
 
-def get_rawg_game_details(rawg_id: int) -> dict:
-    """Fetch normalized details for a single RAWG game by ID."""
-    api_key = get_rawg_api_key()
-    if not api_key:
-        raise ValueError(
-            "RAWG API key is not configured. Set RAWG_API_KEY or save rawg_api_key in system_config."
-        )
+def test_rawg_connection() -> tuple[bool, str]:
+    """Lightweight health check for an admin 'Test Connection' button."""
+    try:
+        search_rawg_games(query="portal", page_size=1)
+        return True, "Connected to RAWG API successfully."
+    except (ValueError, RawgApiError, requests.RequestException) as exc:
+        return False, str(exc)
 
-    response = requests.get(
-        f"{RAWG_GAMES_URL}/{int(rawg_id)}",
-        params={"key": api_key},
-        timeout=10,
-    )
-    response.raise_for_status()
-    return _normalize_game(response.json())
+
++search_games = search_rawg_games

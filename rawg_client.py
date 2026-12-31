@@ -1,5 +1,5 @@
 import os
-import time 
+import time
 import requests
 from database import get_config
 
@@ -10,7 +10,7 @@ CACHE_TTL_SECONDS = 300
 
 
 class RawgApiError(RuntimeError):
-    """Raised for actionable RAWG API responses (auth, rate limits, bad payloads)."""
+    """siwRaised for actionable RAWG API responses (auth, rate limits, bad payloads)."""
 
 
 def get_rawg_api_key() -> str:
